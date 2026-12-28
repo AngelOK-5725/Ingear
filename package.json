@@ -1,0 +1,11 @@
+{
+  "name": "ingear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InGear — учебный центр робототехники, модульное веб-приложение (демо, ES-модули)",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "python -m http.server 8000"
+  }
+}
