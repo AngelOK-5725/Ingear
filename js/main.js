@@ -43,28 +43,6 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
         "Спасибо! Мы свяжемся с вами в ближайшее время.";
 });
 
-// --- Галерея ---
-const track = document.querySelector('.gallery-track');
-const imgs = document.querySelectorAll('.gallery-img');
-let index = 0;
-
-function showSlide(i) {
-  track.style.transform = `translateX(-${i * 100}%)`;
-}
-
-document.querySelector('.gallery-btn.next').addEventListener('click', () => {
-    index = (index + 1) % imgs.length;
-    showSlide(index);
-});
-
-document.querySelector('.gallery-btn.prev').addEventListener('click', () => {
-    index = (index - 1 + imgs.length) % imgs.length;
-    showSlide(index);
-});
-
-// начальное состояние
-showSlide(index);
-
 // --- X-ray: круг следует за курсором (по мотивам codepen.io/jamestodd/pen/JjbxJqy) ---
 const xrayStage = document.querySelector('.xray-stage');
 const xrayCircle = document.getElementById('xrayCircle');
@@ -85,10 +63,11 @@ if (xrayStage && xrayCircle) {
 }
 
 // --- Галерея работ: раскрытие карточек при скролле (CardSpreadPosition.js) ---
+// https://codepen.io/wakana-k/pen/QWPraav
 if (typeof cardSpreadPosition !== 'undefined' && document.querySelector('.work-card')) {
     cardSpreadPosition.run({
         element: '.work-card',
-        rangeAngle: 15,
+        rangeAngle: 20,
         rangeX: 15,
         rangeY: 10,
         randomOrder: true

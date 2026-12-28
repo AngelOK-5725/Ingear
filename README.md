@@ -45,7 +45,7 @@ python -m http.server 8000
 
 Публичная страница для посетителей без входа — `landing.html` (сайт школы: о нас, программы, форма записи, ссылка «Вход» в приложение). В ней есть секция `#xray` с эффектом «рентген»: круг следует за курсором и проявляет контур текста (адаптация [CodePen X-Ray Text](https://codepen.io/jamestodd/pen/JjbxJqy), стили — в конце `css/style.css`, движение круга — в конце `js/main.js`).
 
-Галерея «Работы наших учеников» — карточки, которые раскрываются веером при прокрутке ([CodePen CardSpreadPosition](https://codepen.io/wakana-k/pen/QWPraav), библиотека лежит в `js/vendor/`, стили `.works-gallery` / `.work-card` в конце `css/style.css`). Картинки берутся из `assets/img/`, иконки — из `assets/icons/`.
+Галерея в секции «Уроки» — карточки `.work-card` в контейнере `.gallery-container`, они раскрываются веером при прокрутке ([CodePen CardSpreadPosition](https://codepen.io/wakana-k/pen/QWPraav), библиотека лежит в `js/vendor/`, стили `.gallery-container` и `.work-card` в `css/style.css`). Картинки берутся из `assets/img/`, иконки — из `assets/icons/`.
 
 При загрузке приложения показывается экран-лоадер с gooey-кружками ([CodePen loader #6](https://codepen.io/SofiaSergio/pen/vWwOag), фон — наш цвет `--sidebar`; разметка в `index.html`, стили `.boot-loader` в `css/app.css`, скрытие — в `src/main.js`).
 
