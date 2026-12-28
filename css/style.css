@@ -1472,10 +1472,6 @@ input {
 .map-row a {
     color: #3156e8;
 }
-.map-info .form-link {
-    display: inline-block;
-    margin-top: 6px;
-}
 .map-frame {
     border-radius: 14px;
     overflow: hidden;
