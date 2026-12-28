@@ -71,10 +71,26 @@ const xrayCircle = document.getElementById('xrayCircle');
 if (xrayStage && xrayCircle) {
     const moveCircle = function (clientX, clientY) {
         const rect = xrayStage.getBoundingClientRect();
-        xrayCircle.style.left = (clientX - rect.left) + 'px';
-        xrayCircle.style.top = (clientY - rect.top) + 'px';
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        xrayCircle.style.left = x + 'px';
+        xrayCircle.style.top = y + 'px';
+        // обводка показывается только внутри кружка
+        xrayStage.style.setProperty('--xray-x', x + 'px');
+        xrayStage.style.setProperty('--xray-y', y + 'px');
     };
     xrayStage.addEventListener('pointermove', function (e) {
         moveCircle(e.clientX, e.clientY);
+    });
+}
+
+// --- Галерея работ: раскрытие карточек при скролле (CardSpreadPosition.js) ---
+if (typeof cardSpreadPosition !== 'undefined' && document.querySelector('.work-card')) {
+    cardSpreadPosition.run({
+        element: '.work-card',
+        rangeAngle: 15,
+        rangeX: 15,
+        rangeY: 10,
+        randomOrder: true
     });
 }

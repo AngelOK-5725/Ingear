@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>InGear — страница не найдена (404)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/404.css">
+    <style>
+        /* Обвязка страницы InGear вокруг снипета (codepen.io/davidkpiano/pen/wMqXea) */
+        .notfound {
+            flex: 0 0 auto;
+            padding: 24px 20px 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        .notfound h1 {
+            font-size: clamp(40px, 9vw, 72px);
+            line-height: 1;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+        .notfound p {
+            margin: 8px 0 0;
+            font-size: 16px;
+            opacity: .85;
+        }
+        .notfound a {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 22px;
+            border-radius: 50px;
+            background: #fff;
+            color: #30508F;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .notfound a:hover { background: #e8eefb; }
+        .husky { flex: 0 0 auto; }
+        @media (max-width: 480px) {
+            .notfound { padding-top: 14px; }
+            .notfound p { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="notfound">
+        <h1>404</h1>
+        <p>Такой страницы нет. Зато хаски на месте.</p>
+        <a href="index.html">Войти в приложение</a>
+        <br>
+        <a href="landing.html" style="background:transparent;color:#fff;text-decoration:underline;padding:8px 0;">На сайт школы</a>
+    </div>
+
+    <div class="husky">
+      <div class="mane">
+        <div class="coat"></div>
+      </div>
+      <div class="body">
+        <div class="head">
+          <div class="ear"></div>
+          <div class="ear"></div>
+          <div class="face">
+            <div class="eye"></div>
+            <div class="eye"></div>
+            <div class="nose"></div>
+            <div class="mouth">
+              <div class="lips"></div>
+              <div class="tongue"></div>
+            </div>
+          </div>
+        </div>
+        <div class="torso"></div>
+      </div>
+      <div class="legs">
+        <div class="front-legs">
+          <div class="leg"></div>
+          <div class="leg"></div>
+        </div>
+        <div class="hind-leg">
+        </div>
+      </div>
+      <div class="tail">
+        <div class="tail">
+          <div class="tail">
+            <div class="tail">
+              <div class="tail">
+                <div class="tail">
+                  <div class="tail"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="position:absolute; width:0; height:0">
+      <defs>
+        <filter id="squiggly-0">
+          <feTurbulence id="turbulence" baseFrequency="0.02" numOctaves="3" result="noise" seed="0"/>
+          <feDisplacementMap id="displacement" in="SourceGraphic" in2="noise" scale="2" />
+        </filter>
+        <filter id="squiggly-1">
+          <feTurbulence baseFrequency="0.02" numOctaves="3" result="noise" seed="1"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+        </filter>
+        <filter id="squiggly-2">
+          <feTurbulence baseFrequency="0.02" numOctaves="3" result="noise" seed="2"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" />
+        </filter>
+        <filter id="squiggly-3">
+          <feTurbulence baseFrequency="0.02" numOctaves="3" result="noise" seed="3"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+        </filter>
+        <filter id="squiggly-4">
+          <feTurbulence baseFrequency="0.02" numOctaves="3" result="noise" seed="4"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1" />
+        </filter>
+      </defs>
+    </svg>
+</body>
+</html>

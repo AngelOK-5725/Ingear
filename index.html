@@ -8,6 +8,19 @@
 </head>
 <body>
     <div id="app"><div class="boot">Загрузка InGear…</div></div>
+    <div id="boot-loader" class="boot-loader" role="status" aria-label="Загрузка InGear">
+        <div class="goo-stage">
+            <div class="goo-arm"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm goo-shadow"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm goo-shadow"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm goo-shadow"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+            <div class="goo-arm goo-shadow"><span class="goo-circle"></span><span class="goo-circle"></span><span class="goo-circle"></span></div>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><defs><filter id="bootGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" /><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -8" result="goo" /><feBlend in="SourceGraphic" in2="goo" /></filter></defs></svg>
+    </div>
     <div id="modal-root"></div>
     <div id="toast-root"></div>
     <script type="module" src="src/main.js"></script>

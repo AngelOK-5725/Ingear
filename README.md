@@ -45,6 +45,12 @@ python -m http.server 8000
 
 Публичная страница для посетителей без входа — `landing.html` (сайт школы: о нас, программы, форма записи, ссылка «Вход» в приложение). В ней есть секция `#xray` с эффектом «рентген»: круг следует за курсором и проявляет контур текста (адаптация [CodePen X-Ray Text](https://codepen.io/jamestodd/pen/JjbxJqy), стили — в конце `css/style.css`, движение круга — в конце `js/main.js`).
 
+Галерея «Работы наших учеников» — карточки, которые раскрываются веером при прокрутке ([CodePen CardSpreadPosition](https://codepen.io/wakana-k/pen/QWPraav), библиотека лежит в `js/vendor/`, стили `.works-gallery` / `.work-card` в конце `css/style.css`). Картинки берутся из `assets/img/`, иконки — из `assets/icons/`.
+
+При загрузке приложения показывается экран-лоадер с gooey-кружками ([CodePen loader #6](https://codepen.io/SofiaSergio/pen/vWwOag), фон — наш цвет `--sidebar`; разметка в `index.html`, стили `.boot-loader` в `css/app.css`, скрытие — в `src/main.js`).
+
+Страница ошибки — `404.html` с анимированной собакой-хаски ([CodePen Alex the CSS Husky](https://codepen.io/davidkpiano/pen/wMqXea), стили скомпилированы в `css/404.css`). Файл нужно отдать сервером как ответ 404 (при обычной статике откройте его вручную).
+
 ## Роли и права (RBAC)
 
 - `student` / `parent` — свой профиль, расписание, запись/оплата, достижения, новости, чаты, публикации.
@@ -81,7 +87,12 @@ python -m http.server 8000
 ```
 index.html              — приложение (вход + каркас, подключает только src/main.js)
 landing.html            — публичная страница для посетителей без входа: о нас, программы, X-ray секция (css/style.css, js/main.js)
+404.html                — страница ошибки «страница не найдена» (css/404.css)
 css/app.css             — стили приложения (адаптив: сайдбар, нижняя навигация на мобильных)
+css/style.css           — стили лендинга (включая X-ray и галерею работ)
+css/404.css             — стили страницы 404
+js/main.js              — скрипты лендинга (меню, слайдер, X-ray, галерея работ)
+js/vendor/              — сторонняя библиотека CardSpreadPosition.js (MIT)
 package.json            — ES-модули и скрипты запуска (npm start / npm run dev)
 src/main.js             — точка входа: обработчики событий + первый render()
 src/core/               — слой данных и правил («сервер» в демо)
@@ -110,7 +121,9 @@ src/ui/                 — интерфейс
   events.js             — глобальные обработчики (делегирование data-action/form/change)
   pages/                — по модулю на страницу: home, schedule, courses, people,
                           finance, news, chats, achievements, profile
-assets/img/             — маскот маскот-InGear.jpg и изображения
+assets/img/             — все картинки сайта и галереи (маскот, фото уроков, работы учеников)
+assets/icons/           — иконки в SVG для карточек и меню
+.gitignore              — скриншоты (.shots/) и служебные файлы не попадают в git
 raedme.md               — исходное задание
 ```
 
