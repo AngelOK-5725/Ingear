@@ -15,13 +15,14 @@ a{
 }
 
 body {
-    overflow-x: hidden;
+    /* clip, а не hidden: hidden делает body контейнером прокрутки и ломает анимации привязки к прокрутке */
+    overflow-x: clip;
     background: #f5f7fa;
     color: #222;
 }
 
 .setka {
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 
