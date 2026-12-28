@@ -32,6 +32,36 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
+// --- Меню: волна под активным пунктом (codepen.io/kevinleedrum/pen/gOjqzOe) ---
+const navLinksBox = document.querySelector('.nav-links');
+const squigglePath = document.querySelector('.nav-squiggle path');
+const navLinks = navLinksBox ? navLinksBox.querySelectorAll('.nav-link') : [];
+let activeNavIndex = 0;
+
+function moveSquiggle(index) {
+    if (!squigglePath || !navLinksBox || !navLinks[index]) return;
+    const box = navLinksBox.getBoundingClientRect();
+    const link = navLinks[index].getBoundingClientRect();
+    const length = squigglePath.getTotalLength();
+    const start = length * ((link.left - box.left) / box.width);
+    const end = length * ((link.right - box.left) / box.width);
+    squigglePath.style.setProperty('--factor', Math.max(1, Math.abs(index - activeNavIndex)));
+    activeNavIndex = index;
+    squigglePath.setAttribute('stroke-dasharray', `${end - start}, ${length}`);
+    squigglePath.setAttribute('stroke-dashoffset', String(-start));
+}
+
+navLinks.forEach(function (link, i) {
+    link.addEventListener('click', function () {
+        navLinks.forEach(function (l) { l.classList.remove('active'); });
+        link.classList.add('active');
+        moveSquiggle(i);
+    });
+});
+
+if (navLinks.length) moveSquiggle(0);
+window.addEventListener('resize', function () { moveSquiggle(activeNavIndex); });
+
 // --- Скролл к форме ---
 function scrollToForm() {
     document.getElementById("form").scrollIntoView({ behavior: "smooth" });

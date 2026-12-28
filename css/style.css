@@ -68,6 +68,36 @@ body {
     align-items: center;
 }
 
+/* --- Меню: волна под активным пунктом (codepen.io/kevinleedrum/pen/gOjqzOe) --- */
+.nav-links {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+.nav-link.active {
+    color: #2563eb;
+}
+.nav-squiggle {
+    position: absolute;
+    left: 0;
+    bottom: -14px;
+    width: 100%;
+    height: 10px;
+    overflow: visible;
+    color: #2563eb;
+    pointer-events: none;
+}
+.nav-squiggle path {
+    --factor: 1;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-miterlimit: 10;
+    transition: all calc(0.4s * var(--factor)) ease-in-out;
+}
+
 .header .container {
     display: flex;
     justify-content: space-between;
@@ -652,6 +682,16 @@ input {
     /* Показываем гамбургер, скрываем обычное меню */
     .hamburger {
         display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    /* в выдвижном меню волна не нужна */
+    .nav-squiggle {
+        display: none;
     }
 
     .nav {

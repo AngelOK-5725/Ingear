@@ -47,6 +47,8 @@ python -m http.server 8000
 
 Галерея в секции «Уроки» — карточки `.work-card` в контейнере `.gallery-container`, они раскрываются веером при прокрутке ([CodePen CardSpreadPosition](https://codepen.io/wakana-k/pen/QWPraav), библиотека лежит в `js/vendor/`, стили `.gallery-container` и `.work-card` в `css/style.css`). Картинки берутся из `assets/img/`, иконки — из `assets/icons/`.
 
+Меню в шапке — волна под активным пунктом: SVG-путь обрезается по ширине ссылки и переезжает по клику (адаптация [CodePen Wriggly squiggly nav](https://codepen.io/kevinleedrum/pen/gOjqzOe), стили `.nav-squiggle` в `css/style.css`, логика — в начале `js/main.js`).
+
 Секция «Наши преимущества» — карточки `.adv-card` с номером; при наведении номер уходит вниз полосой и открывает текст (адаптация [CodePen Cards Hover Effect](https://codepen.io/DivineBlow/pen/ZEBqNZb), стили — в конце `css/style.css`). На экранах без hover карточка открывается по клику: одна открыта, клик по другой закрывает первую (`js/main.js`). Секция «Где нас найти» (`#contacts`) — карточка контактов и карта OpenStreetMap во встроенном `iframe`; ключ не нужен, вместо ссылки в `src` можно вставить свою карту.
 
 При загрузке приложения показывается экран-лоадер с gooey-кружками ([CodePen loader #6](https://codepen.io/SofiaSergio/pen/vWwOag), фон — наш цвет `--sidebar`; разметка в `index.html`, стили `.boot-loader` в `css/app.css`, скрытие — в `src/main.js`).
