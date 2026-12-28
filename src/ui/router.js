@@ -7,6 +7,7 @@ import { homePage } from './pages/home.js';
 import { schedulePage } from './pages/schedule.js';
 import { coursesPage } from './pages/courses.js';
 import { peoplePage } from './pages/people.js';
+import { profilePage } from './pages/profile.js';
 import { financePage } from './pages/finance.js';
 import { newsPage } from './pages/news.js';
 import { chatsPage } from './pages/chats.js';
@@ -69,7 +70,8 @@ const PAGES = {
   finance: financePage,
   news: newsPage,
   chats: chatsPage,
-  achievements: achievementsPage
+  achievements: achievementsPage,
+  profile: profilePage
 };
 
 /** HTML текущей страницы. Ошибка страницы показывается в карточке, каркас остаётся. */

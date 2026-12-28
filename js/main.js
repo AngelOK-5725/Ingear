@@ -64,3 +64,17 @@ document.querySelector('.gallery-btn.prev').addEventListener('click', () => {
 
 // начальное состояние
 showSlide(index);
+
+// --- X-ray: круг следует за курсором (по мотивам codepen.io/jamestodd/pen/JjbxJqy) ---
+const xrayStage = document.querySelector('.xray-stage');
+const xrayCircle = document.getElementById('xrayCircle');
+if (xrayStage && xrayCircle) {
+    const moveCircle = function (clientX, clientY) {
+        const rect = xrayStage.getBoundingClientRect();
+        xrayCircle.style.left = (clientX - rect.left) + 'px';
+        xrayCircle.style.top = (clientY - rect.top) + 'px';
+    };
+    xrayStage.addEventListener('pointermove', function (e) {
+        moveCircle(e.clientX, e.clientY);
+    });
+}

@@ -3,7 +3,7 @@
  */
 
 export const SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-export const ROUTE_TITLES = { home: 'Главная', schedule: 'Расписание', courses: 'Курсы', people: 'Ученики и люди', finance: 'Финансы', news: 'Новости', chats: 'Чаты', achievements: 'Достижения' };
+export const ROUTE_TITLES = { home: 'Главная', schedule: 'Расписание', courses: 'Курсы', people: 'Ученики и люди', finance: 'Финансы', news: 'Новости', chats: 'Чаты', achievements: 'Достижения', profile: 'Профиль' };
 export const NAV = [
   { id: 'home', label: 'Главная', icon: '🏠', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] },
   { id: 'schedule', label: 'Расписание', icon: '📅', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] },
@@ -12,7 +12,8 @@ export const NAV = [
   { id: 'finance', label: 'Финансы', icon: '💰', roles: ['admin', 'super_admin'] },
   { id: 'news', label: 'Новости', icon: '📰', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] },
   { id: 'chats', label: 'Чаты', icon: '💬', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] },
-  { id: 'achievements', label: 'Достижения', icon: '🏆', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] }
+  { id: 'achievements', label: 'Достижения', icon: '🏆', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] },
+  { id: 'profile', label: 'Профиль', icon: '👤', roles: ['student', 'parent', 'trainer', 'admin', 'super_admin'] }
 ];
 export const TIPS = [
   'Пробное занятие бесплатное — запишитесь из каталога курсов.',
