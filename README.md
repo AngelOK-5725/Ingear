@@ -47,6 +47,8 @@ python -m http.server 8000
 
 Галерея в секции «Уроки» — карточки `.work-card` в контейнере `.gallery-container`, они раскрываются веером при прокрутке ([CodePen CardSpreadPosition](https://codepen.io/wakana-k/pen/QWPraav), библиотека лежит в `js/vendor/`, стили `.gallery-container` и `.work-card` в `css/style.css`). Картинки берутся из `assets/img/`, иконки — из `assets/icons/`.
 
+Секция «Наши преимущества» — карточки `.adv-card` с номером; при наведении номер уходит вниз полосой и открывает текст (адаптация [CodePen Cards Hover Effect](https://codepen.io/DivineBlow/pen/ZEBqNZb), стили — в конце `css/style.css`). На экранах без hover карточка открывается по клику: одна открыта, клик по другой закрывает первую (`js/main.js`). Секция «Где нас найти» (`#contacts`) — карточка контактов и карта OpenStreetMap во встроенном `iframe`; ключ не нужен, вместо ссылки в `src` можно вставить свою карту.
+
 При загрузке приложения показывается экран-лоадер с gooey-кружками ([CodePen loader #6](https://codepen.io/SofiaSergio/pen/vWwOag), фон — наш цвет `--sidebar`; разметка в `index.html`, стили `.boot-loader` в `css/app.css`, скрытие — в `src/main.js`).
 
 Страница ошибки — `404.html` с анимированной собакой-хаски ([CodePen Alex the CSS Husky](https://codepen.io/davidkpiano/pen/wMqXea), стили скомпилированы в `css/404.css`). Файл нужно отдать сервером как ответ 404 (при обычной статике откройте его вручную).
@@ -91,7 +93,7 @@ landing.html            — публичная страница для посе�
 css/app.css             — стили приложения (адаптив: сайдбар, нижняя навигация на мобильных)
 css/style.css           — стили лендинга (включая X-ray и галерею работ)
 css/404.css             — стили страницы 404
-js/main.js              — скрипты лендинга (меню, слайдер, X-ray, галерея работ)
+js/main.js              — скрипты лендинга (меню, X-ray, галерея карточек)
 js/vendor/              — сторонняя библиотека CardSpreadPosition.js (MIT)
 package.json            — ES-модули и скрипты запуска (npm start / npm run dev)
 src/main.js             — точка входа: обработчики событий + первый render()

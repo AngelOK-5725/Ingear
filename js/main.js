@@ -62,6 +62,23 @@ if (xrayStage && xrayCircle) {
     });
 }
 
+// --- Преимущества: клик раскрывает одну карточку, другую закрывает ---
+const advCards = document.querySelectorAll('.adv-card');
+advCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+        advCards.forEach(function (other) {
+            if (other !== card) other.classList.remove('is-open');
+        });
+        card.classList.toggle('is-open');
+    });
+    card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.click();
+        }
+    });
+});
+
 // --- Галерея работ: раскрытие карточек при скролле (CardSpreadPosition.js) ---
 // https://codepen.io/wakana-k/pen/QWPraav
 if (typeof cardSpreadPosition !== 'undefined' && document.querySelector('.work-card')) {

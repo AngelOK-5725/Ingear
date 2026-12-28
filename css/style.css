@@ -1309,3 +1309,166 @@ input {
         transform: none;
     }
 }
+
+/* --- Преимущества: карточки с раскрытием по hover (codepen.io/DivineBlow/pen/ZEBqNZb) --- */
+.advantages-hint {
+    margin-top: 8px;
+    color: #6b7590;
+}
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 32px;
+}
+.adv-card {
+    position: relative;
+    height: 340px;
+    background: #17244a;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 40px rgba(23, 36, 74, 0.22);
+}
+.adv-card:focus-visible {
+    outline: 3px solid #3156e8;
+    outline-offset: 4px;
+}
+.adv-face {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.adv-face1 {
+    box-sizing: border-box;
+    padding: 24px 24px 84px;
+    text-align: center;
+}
+.adv-face1 h3 {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+.adv-face1 p {
+    color: #c9d2ee;
+    line-height: 1.5;
+}
+.adv-face2 {
+    border-radius: 16px;
+    transition: height 0.5s;
+}
+.adv-face2 span {
+    font-size: 8em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: font-size 0.5s;
+    z-index: 10;
+}
+/* клавиатура и клик/тап работают через .is-open и :focus-visible */
+.adv-card:focus-visible .adv-face2,
+.adv-card.is-open .adv-face2 {
+    height: 60px;
+}
+.adv-card:focus-visible .adv-face2 span,
+.adv-card.is-open .adv-face2 span {
+    font-size: 2em;
+}
+/* hover только там, где мышь: на телефоне он «залипает» после тапа */
+@media (hover: hover) {
+    .adv-card:hover .adv-face2 {
+        height: 60px;
+    }
+    .adv-card:hover .adv-face2 span {
+        font-size: 2em;
+    }
+}
+.adv-card:nth-child(3n + 1) .adv-face2 {
+    background-image: linear-gradient(40deg, #3156e8 0%, #6766ff 45%, #e23697 100%);
+}
+.adv-card:nth-child(3n + 2) .adv-face2 {
+    background-image: linear-gradient(40deg, #e23697 0%, #6766ff 45%, #3156e8 100%);
+}
+.adv-card:nth-child(3n + 3) .adv-face2 {
+    background-image: linear-gradient(40deg, #36b3e2 0%, #3156e8 45%, #e23697 100%);
+}
+/* на экранах без hover карточка открывается по клику (.is-open ставит js/main.js) */
+
+/* --- Где нас найти --- */
+.map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 30px;
+    align-items: start;
+    margin-top: 40px;
+}
+.map-info {
+    background: #fff;
+    padding: 28px 24px;
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(23, 36, 74, 0.08);
+}
+.map-row {
+    margin-bottom: 18px;
+}
+.map-label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #3156e8;
+    margin-bottom: 4px;
+}
+.map-row p {
+    color: #17244a;
+    line-height: 1.5;
+}
+.map-row a {
+    color: #3156e8;
+}
+.map-info .form-link {
+    display: inline-block;
+    margin-top: 6px;
+}
+.map-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(23, 36, 74, 0.08);
+    background: #fff;
+}
+.map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+}
+.map-hint {
+    font-size: 13px;
+    color: #6b7590;
+    padding: 10px 14px;
+}
+@media (max-width: 1024px) {
+    .advantages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .map-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 768px) {
+    .advantages-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .adv-card {
+        height: 300px;
+    }
+    .map-frame iframe {
+        height: 300px;
+    }
+}
